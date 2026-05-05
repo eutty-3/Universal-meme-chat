@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="description" content="Create hilarious fictional chat conversations for memes and storytelling. Multiple themes, export as PNG/video, story mode, and custom theme creator." />
+    <meta name="keywords" content="chat meme generator, fake chat maker, conversation generator, meme tool, parody chat" />
+    <meta name="author" content="Chat Meme Generator" />
+    <meta property="og:title" content="Universal Chat Meme Generator" />
+    <meta property="og:description" content="Create fictional chat conversations for memes and storytelling" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Universal Chat Meme Generator | Create Hilarious Fake Chats</title>
+    
+    <!-- Preconnect to fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#667eea" />
+    
+    <style>
+      /* Prevent white flash on dark mode */
+      :root {
+        color-scheme: light dark;
+      }
+      
+      /* Smooth loading */
+      .loading-skeleton {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+      }
+      
+      @keyframes loading {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+      
+      /* Custom scrollbar for webkit browsers */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      
+      ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+      }
+      
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
+      }
+      
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+      }
+      
+      /* Selection color */
+      ::selection {
+        background: rgba(102, 126, 234, 0.3);
+        color: #fff;
+      }
+      
+      /* Focus outline for accessibility */
+      :focus-visible {
+        outline: 2px solid #667eea;
+        outline-offset: 2px;
+      }
+      
+      /* Disable outline on mouse click but keep for keyboard */
+      :focus:not(:focus-visible) {
+        outline: none;
+      }
+      
+      /* Smooth transitions */
+      * {
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      /* Prevent image dragging */
+      img {
+        user-drag: none;
+        -webkit-user-drag: none;
+        user-select: none;
+      }
+      
+      /* Mobile optimizations */
+      @media (max-width: 768px) {
+        html {
+          font-size: 14px;
+        }
+      }
+      
+      /* Print styles for export */
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        
+        body {
+          background: white !important;
+        }
+        
+        .chat-container {
+          box-shadow: none !important;
+          border: 1px solid #ddd !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Loading skeleton -->
+      <div class="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-pink-900 flex items-center justify-center">
+        <div class="text-center">
+          <div class="inline-block">
+            <div class="w-16 h-16 border-4 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
+          </div>
+          <h2 class="text-white mt-4 text-lg font-semibold">Loading Chat Meme Generator...</h2>
+          <p class="text-white/60 text-sm mt-2">Preparing your creative tools ✨</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Add a small script to detect dark mode preference -->
+    <script>
+      (function() {
+        // Check for saved theme preference or system preference
+        const savedDarkMode = localStorage.getItem('darkMode');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedDarkMode === 'true' || (savedDarkMode === null && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else if (savedDarkMode === 'false') {
+          document.documentElement.classList.remove('dark');
+        }
+        
+        // Add viewport height fix for mobile browsers
+        const setVH = () => {
+          const vh = window.innerHeight * 0.01;
+          document.documentElement.style.setProperty('--vh', `${vh}px`);
+        };
+        
+        window.addEventListener('resize', setVH);
+        setVH();
+        
+        // Disable right-click on images (optional, for protecting content)
+        document.addEventListener('contextmenu', function(e) {
+          if (e.target.tagName === 'IMG') {
+            e.preventDefault();
+            return false;
+          }
+        });
+      })();
+    </script>
+    
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
